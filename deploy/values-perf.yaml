@@ -1,7 +1,7 @@
 # perf environment (namespace tripforge-customer).
 image:
   repository: __ECR_REGISTRY__/tripforge/loyalty
-  tag: 0.1.0-0c073e6
+  tag: 0.1.0-24278dc
 # GET /tiers/{customerId} is on pricing's path for every search, so loyalty runs wider than
 # the other Customer services.
 replicas: 3
