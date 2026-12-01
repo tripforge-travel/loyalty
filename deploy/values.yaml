@@ -1,0 +1,11 @@
+# Common values for loyalty (shared chart: tripforge-service).
+service:
+  name: loyalty
+  team: customer
+  port: 8080
+
+chart:
+  version: 0.1.0
+
+env:
+  DB_PORT: "5432"

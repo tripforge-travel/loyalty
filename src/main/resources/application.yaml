@@ -1,0 +1,70 @@
+spring:
+  application:
+    name: loyalty
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:loyalty}
+    username: ${DB_USERNAME:loyalty}
+    password: ${DB_PASSWORD:loyalty}
+  jpa:
+    open-in-view: false
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      group-id: loyalty
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      properties:
+        spring.json.add.type.headers: false
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: 8080
+  shutdown: graceful
+
+loyalty:
+  earn:
+    # Points per unit of the booking's total, in the booking's currency.
+    points-per-currency-unit: 1
+  # Tiers by lifetime points; discount-percent is what pricing applies for the tier.
+  tiers:
+    - name: BLUE
+      min-points: 0
+      discount-percent: 0
+    - name: SILVER
+      min-points: 10000
+      discount-percent: 2
+    - name: GOLD
+      min-points: 50000
+      discount-percent: 5
+    - name: PLATINUM
+      min-points: 150000
+      discount-percent: 10
+  recent-transactions: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,env,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  info:
+    git:
+      mode: simple
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
