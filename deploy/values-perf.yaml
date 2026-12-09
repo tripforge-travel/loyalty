@@ -12,7 +12,8 @@ resources:
   limits:
     memory: 1Gi
 env:
-  DB_HOST: assay-perf.cbgo4msoq86y.us-east-2.rds.amazonaws.com
+  # the platform team's name for the perf database (a Kubernetes ExternalName)
+  DB_HOST: loyalty-db.tripforge-customer.svc.cluster.local
   DB_NAME: tripforge_loyalty
 secrets:
   - {env: DB_USERNAME, key: tripforge/perf/loyalty/db, property: username}
